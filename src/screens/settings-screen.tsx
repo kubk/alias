@@ -1,6 +1,6 @@
 import * as m from "framer-motion/m";
 import type { ComponentChildren } from "preact";
-import { ArrowLeft } from "lucide-preact";
+import { ArrowLeft, CircleQuestionMark } from "lucide-preact";
 import { Modal } from "../ui/modal";
 import { routerStore } from "../store/router-store";
 import { gameStore } from "../store/game-store";
@@ -87,6 +87,17 @@ export function SettingsScreen() {
                 {t("off")}
               </OptionButton>
             </div>
+          </div>
+          <div className="grid">
+            <OptionButton
+              isSelected={false}
+              onClick={() => routerStore.openRules()}
+            >
+              <span className="inline-flex items-center gap-2">
+                <CircleQuestionMark size={20} />
+                {t("howToPlay")}
+              </span>
+            </OptionButton>
           </div>
         </div>
       </div>

@@ -1,6 +1,7 @@
 import * as m from "framer-motion/m";
 import { Settings } from "lucide-preact";
 import { AnimatePresence, type Transition } from "framer-motion";
+import { RulesScreen } from "./screens/rules-screen";
 import { StartScreen } from "./screens/start-screen";
 import { GameScreen } from "./screens/game-screen";
 import { FinishScreen } from "./screens/finish-screen";
@@ -27,7 +28,7 @@ export function Page() {
         </m.button>
       )}
 
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="wait" initial={!routerStore.isFirstVisit}>
         <m.div
           key={routerStore.screen}
           className="absolute inset-0"
@@ -36,6 +37,7 @@ export function Page() {
           exit={{ scale: 0.97, opacity: 0 }}
           transition={transition}
         >
+          {routerStore.screen === "rules" && <RulesScreen />}
           {routerStore.screen === "start-modal" && <StartScreen />}
           {routerStore.screen === "settings" && <SettingsScreen />}
           {/* An exiting screen keeps these props, so it shows the finished round while a new one starts */}

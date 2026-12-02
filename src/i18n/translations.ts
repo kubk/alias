@@ -23,6 +23,11 @@ const translations = {
     sounds: "Sounds",
     on: "On",
     off: "Off",
+    howToPlay: "How to play",
+    rulesText:
+      "Alias is a team game that develops language skills. Explain a word to your teammates using hints and associations, without saying the word itself",
+    doesNotCount: "doesn’t count",
+    gotIt: "Got it!",
   },
   ru: {
     appTitle: "Алиас",
@@ -40,8 +45,33 @@ const translations = {
     sounds: "Звуки",
     on: "Вкл",
     off: "Выкл",
+    howToPlay: "Как играть",
+    rulesText:
+      "Алиас — командная игра для развития языковых навыков. Объясните слово своей команде с помощью подсказок и ассоциаций, не называя само слово",
+    doesNotCount: "не считается",
+    gotIt: "Понятно!",
   },
 } as const;
+
+export type RulesExample = {
+  word: string;
+  hint: string;
+  // The part of the hint that repeats the word or its root, so it doesn't count
+  saidWord?: string;
+};
+
+export const rulesExamples: Record<Language, RulesExample[]> = {
+  en: [
+    { word: "Doctor", hint: "treats people in a hospital" },
+    { word: "Night", hint: "the opposite of day" },
+    { word: "Teacher", hint: "someone who teaches", saidWord: "teach" },
+  ],
+  ru: [
+    { word: "Врач", hint: "лечит людей в больнице" },
+    { word: "Ночь", hint: "противоположность дня" },
+    { word: "Учитель", hint: "тот, кто учит", saidWord: "учит" },
+  ],
+};
 
 export type TranslationKey = keyof typeof translations["en"];
 
