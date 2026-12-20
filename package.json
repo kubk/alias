@@ -6,8 +6,8 @@
   "packageManager": "pnpm@9.15.0",
   "scripts": {
     "dev": "vite --host",
-    "build": "tsc && vite build",
-    "typecheck": "tsc --noEmit",
+    "build": "tsrs && vite build",
+    "typecheck": "tsrs --noEmit",
     "prettier:fix": "prettier --write \"src/**/*.{ts,tsx,css}\"",
     "preview": "vite preview",
     "size": "vite build && size-limit",
@@ -34,7 +34,7 @@
     "prettier": "~3.9.10",
     "size-limit": "^14.3.0",
     "slop-police": "^0.3.25",
-    "typescript": "^7.0.2",
+    "tsrs": "^7.1.0",
     "vite": "^8.3.6"
   }
 }
